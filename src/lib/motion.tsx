@@ -103,8 +103,9 @@ export function CountUp({ to, duration = 1400 }: { to: number; duration?: number
     };
   }, [to, duration]);
   return (
-    <span ref={ref} aria-label={String(to)}>
+    <span ref={ref}>
       <span aria-hidden>{value}</span>
+      <span className="sr-only">{to}</span>
     </span>
   );
 }

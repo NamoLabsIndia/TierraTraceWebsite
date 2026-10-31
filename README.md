@@ -1,30 +1,40 @@
-# TierraTrace website — redesign
+# TierraTrace website
 
-One connected site: homepage + the six Platform product pages, all reachable from the **Platform** menu.
+React 19 + Vite + Tailwind 4 marketing site with hash routing (`/#/...`). Every route except Home loads lazily.
 
-- **Quick look (no install):** open `preview/index.html` in a browser. Every page and the Platform menu work from that one file.
-- **Develop:** `npm install` then `npm run dev`, open the printed URL.
-- **Rebuild preview:** `npm run build:preview`.
-- **Type-check:** `npm run typecheck` · **Production build:** `npm run build` (outputs `dist/`).
+- **Develop:** `npm install` then `npm run dev`, open the printed URL. (`/api/support` is a Vercel function; use `vercel dev` to test the forms.)
+- **Checks:** `npm run lint` (ESLint: TypeScript and React hooks rules) · `npm run check` (dead internal links, missing `?s=` section targets, industry-list drift) · `npm run build` (type-checks, then outputs `dist/`). The same three run in CI (`.github/workflows/ci.yml`).
+- **Quick look without a server:** `npm run build:preview` writes one self-contained `preview/index.html`. It is a committed build artifact, so rebuild it before sharing; it goes stale as the source changes.
+- **Static files:** `public/` holds the favicon set, `robots.txt` and the default share image (`og-image.png`). There is no sitemap yet: crawlers treat every `/#/...` URL as the home page, so one needs clean URLs first.
 
 ## Routes
-| Page | Route | Folder | Status |
+| Page | Route | Folder | Notes |
 |---|---|---|---|
-| Home | `#/` | `src/pages/home` | Rebuilt from tierratrace.in |
-| Passport | `#/platform/passport` | `src/pages/platform/passport` | Done |
-| Trace | `#/platform/trace` | `src/pages/platform/trace` | Done |
-| Carbon | `#/platform/carbon` | `src/pages/platform/carbon` | Done |
-| Verify | `#/platform/verify` | `src/pages/platform/verify` | Done |
-| Insights | `#/platform/insights` | `src/pages/platform/insights` | Done |
-| Connect | `#/platform/connect` | `src/pages/platform/connect` | Done |
+| Home | `#/` | `src/pages/home` | |
+| Contact + pilot | `#/contact` | `src/pages/contact`, `src/pages/home/PilotContact.tsx` | `?s=pilot` / `?s=contact` jump to a section |
+| Studio | `#/platform/studio` | `src/pages/platform/studio` | In the header menu |
+| Passport | `#/platform/passport` | `src/pages/platform/passport` | In the header menu; demo QR points at `DPP_DEMO_URL` |
+| Trace | `#/platform/trace` | `src/pages/platform/trace` | In the header menu |
+| Carbon, Verify, Insights (product), Connect | `#/platform/{carbon,verify,insights,connect}` | `src/pages/platform/*` | Built but **not** in the header or footer; reached from "works with the rest of the platform" |
+| Insights (research hub) | `#/insights`, `#/insights/:category`, `#/insights/:category/:article` | `src/pages/insights`, content in `src/data/insights` | Cited articles and regulation tracker |
+| Support, Help, Docs | `#/support`, `#/help[/:slug]`, `#/docs[/:slug]` | `src/pages/support`, content in `src/data/support` | |
+| Privacy, Terms | `#/privacy`, `#/terms` | `src/pages/support/LegalPage.tsx` | Drafts pending legal review |
+| Image credits | `#/credits` | `src/pages/CreditsPage.tsx` | Fed by `PHOTO_CREDITS` in `src/data/siteContent.ts` |
+| Newsroom | `#/newsroom` | `src/pages/NewsroomPage.tsx` | "Coming soon" placeholder, `noindex` |
+| Not found | any other path | `src/pages/NotFoundPage.tsx` | `noindex` |
 
-Shared pieces: `src/components/layout` (Nav with Platform mega-menu, Footer, ScrollManager), `src/components/ui.tsx`,
-`src/components/Closing.tsx` (sibling product links + pilot CTA), product list in `src/data/products.ts`.
+Shared pieces: `src/components/layout` (Nav, Footer, ScrollManager), `src/components/ui.tsx`, `src/components/Closing.tsx`
+(sibling product links + pilot CTA), `src/components/product.tsx` (ProductHero, DemoCard, Segmented, FeatureGrid,
+StandardsStrip), product list in `src/data/products.ts`. Per-page title, description and Open Graph tags go through
+`usePageMeta` (`src/lib/usePageMeta.ts`). Links to a home section use `SmartLink`; `/route?s=id` scrolls to that section
+once the lazy page has rendered.
+
+Product copy under `src/pages/platform/*` was written from the internal PRDs below. A PRD says what should exist, not what
+has shipped, so confirm each claim with the product owner before launch.
 
 Brand: green `#31C35A`, ink `#080C0F`, Be Vietnam Pro, H1 60px / body 18px (tokens in `src/index.css`).
 
-## Sources in the TierraTrace repo
-| Page | Spec |
+| Page | PRD |
 |---|---|
 | Passport | `docs/prd/web-core.md` §8.4, §56 |
 | Trace | `docs/prd/web-core.md` §8.3, §48, §52, §53 |
@@ -33,8 +43,8 @@ Brand: green `#31C35A`, ink `#080C0F`, Be Vietnam Pro, H1 60px / body 18px (toke
 | Insights | `docs/prd/web-core.md` §58–59, `docs/plan/web-insights-build-plan.md` |
 | Connect | `docs/prd/web-connect.md` §1–2, §7.3, §8.4, §18, §25–26 |
 
-Shared building blocks for product pages live in `src/components/product.tsx` (ProductHero, DemoCard, Segmented, FeatureGrid, StandardsStrip).
-`src/pages/platform/ComingSoon.tsx` is the fallback for any future product added to `src/data/products.ts` before its page exists.
+Images: every file in `src/assets/` is listed with its source and licence in `ASSET-SOURCES.md`. Add a row there and a
+line to `PHOTO_CREDITS` whenever you add a third-party photo.
 
 ## Support and Trust Center
 

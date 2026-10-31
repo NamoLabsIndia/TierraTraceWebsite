@@ -97,26 +97,10 @@ a.ft-link:hover {
   background-size: 100% 1px;
   color: #fff;
 }
-.ft-link.is-soon {
-  color: #6b706b;
-  cursor: default;
-}
-.ft-link em {
-  margin-left: 6px;
-  padding: 1px 7px;
-  border: 1px solid #383c38;
-  border-radius: 999px;
-  color: #858a85;
-  font-size: 10.5px;
-  font-style: normal;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  vertical-align: 2px;
-}
 .ft-legal {
   margin: clamp(24.08px, 2.58vw, 39.56px) 0 0;
   padding-inline: var(--ft-pad);
-  color: #6c716c;
+  color: #8f948f;
   font-size: 13px;
 }
 .ft-legal a {

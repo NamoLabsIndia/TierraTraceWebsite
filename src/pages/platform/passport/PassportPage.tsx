@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
 import { DppHero } from './dpp/DppHero';
 import { DppConnects, DppCta, DppDemo, DppJourneys } from './dpp/DppSections';
 import { HowItWorks } from './dpp/HowItWorks';
+import { usePageMeta } from '../../../lib/usePageMeta';
 import '../../home/sections/sections.css';
 import './dpp/dpp.css';
 
@@ -11,15 +11,7 @@ const DESCRIPTION =
 
 /** Digital Product Passport sub-landing page. */
 export default function PassportPage() {
-  useEffect(() => {
-    document.title = TITLE;
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const previous = meta?.content;
-    if (meta) meta.content = DESCRIPTION;
-    return () => {
-      if (meta && previous !== undefined) meta.content = previous;
-    };
-  }, []);
+  usePageMeta({ title: TITLE, description: DESCRIPTION, path: '/platform/passport' });
 
   return (
     <div className="dp">

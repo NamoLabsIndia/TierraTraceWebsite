@@ -1,23 +1,24 @@
-import { useEffect } from 'react';
 import { Blocks, FileClock, History, LockKeyhole, RotateCcw, Waypoints } from 'lucide-react';
 import { FeatureGrid, ProductHero, StandardsStrip } from '../../../components/product';
 import { CTA, MorePlatform } from '../../../components/Closing';
 import { Marketplace } from './Marketplace';
 import { Pipeline } from './Pipeline';
 import { Infrastructure } from './Infrastructure';
+import { usePageMeta } from '../../../lib/usePageMeta';
+
+const LEAD =
+  'TierraTrace Connect plugs your ERP, MES, shop-floor devices and partners into the platform with certified connector blueprints, declarative mappings and an operations console built for the person on call.';
 
 // Content follows docs/prd/web-connect.md (§1–2, §7.3, §8.4, §18, §25, §26).
 export default function ConnectPage() {
-  useEffect(() => {
-    document.title = 'TierraTrace Connect — APIs & ERP integrations';
-  }, []);
+  usePageMeta({ title: 'TierraTrace Connect — APIs & ERP integrations', description: LEAD, path: '/platform/connect' });
   return (
     <>
       <ProductHero
         crumb="Connect"
         title="Your systems speak TierraTrace."
         accent="Without writing code."
-        lead="TierraTrace Connect plugs your ERP, MES, shop-floor devices and partners into the platform with certified connector blueprints, declarative mappings and an operations console built for the person on call."
+        lead={LEAD}
         proof={['19 certified connectors', 'Zero custom code', 'Nothing lost, nothing doubled']}
         secondary={{ label: 'Watch an event flow', to: 'how-it-works' }}
         visual={<Marketplace />}

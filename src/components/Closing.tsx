@@ -13,11 +13,11 @@ export function MorePlatform({ current }: { current: string }) {
           <h2 id="more-platform" className="text-[26px] font-bold tracking-tight">
             {product?.name} works with the rest of the platform
           </h2>
-          <Link to="/?s=platform" className="inline-flex items-center gap-1 text-[16px] font-semibold text-tt-green-ink hover:underline">
+          <Link to="/?s=solutions" className="inline-flex items-center gap-1 text-[16px] font-semibold text-tt-green-ink hover:underline">
             View full platform <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {PRODUCTS.filter((p) => p.slug !== current).map((p, i) => {
             const Icon = p.icon;
             return (
@@ -64,13 +64,13 @@ export function CTA() {
               </p>
               <div className="mt-9 flex flex-wrap justify-center gap-3">
                 <Link
-                  to="/?s=contact"
+                  to="/contact?s=pilot"
                   className="tt-press inline-flex h-14 items-center gap-2 rounded-full bg-tt-green px-7 text-[17px] font-semibold text-white hover:bg-tt-green-600"
                 >
                   Request Pilot <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
                 <SmartLink
-                  target="/?s=contact"
+                  target="/contact"
                   className="tt-press inline-flex h-14 items-center rounded-full border border-white/20 px-7 text-[17px] font-semibold text-white hover:bg-white/10"
                 >
                   Contact sales

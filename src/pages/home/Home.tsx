@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { usePageMeta } from '../../lib/usePageMeta';
 import { LandingHero } from './LandingHero';
 import { AboutSection } from './sections/AboutSection';
 import { MissionSection } from './sections/MissionSection';
@@ -11,9 +11,12 @@ import './sections/sections.css';
 
 /** Homepage: hero, then the editorial sections (header, footer + closing CTA come from the app shell). */
 export default function Home() {
-  useEffect(() => {
-    document.title = 'TierraTrace — Digital Product Passports, Traceability & Sustainability Intelligence';
-  }, []);
+  usePageMeta({
+    title: 'TierraTrace — Digital Product Passports, Traceability & Sustainability Intelligence',
+    description:
+      'A unified platform to create digital product passports, enable end-to-end traceability and unlock sustainability intelligence.',
+    path: '/',
+  });
   return (
     <>
       <LandingHero />

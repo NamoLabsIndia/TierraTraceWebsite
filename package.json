@@ -9,28 +9,35 @@
     "build:preview": "vite build --mode singlefile",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "check": "node scripts/check.mjs",
+    "lint": "eslint .",
     "start": "vite --open"
   },
   "dependencies": {
-    "@react-three/fiber": "^9.8.1",
+    "@fontsource/anton": "^5.3.0",
+    "@fontsource/be-vietnam-pro": "^5.3.0",
     "lucide-react": "^0.460.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-router-dom": "^7.0.0",
-    "three": "^0.186.1"
+    "react-router-dom": "^7.0.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@types/three": "^0.186.0",
     "@vitejs/plugin-react": "^4.3.0",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.6.0",
+    "typescript-eslint": "^8.72.1",
     "vite": "^6.0.0",
     "vite-plugin-singlefile": "^2.0.0"
   },
-  "description": "TierraTrace marketing site — homepage + the six Platform product pages (Passport, Trace, Carbon, Verify, Insights, Connect) in one connected app.",
+  "overrides": {
+    "minimatch": "^11.0.3"
+  },
+  "description": "TierraTrace marketing site — homepage, product pages, Insights, Help, Docs and support in one React app.",
   "engines": {
     "node": ">=20"
   }

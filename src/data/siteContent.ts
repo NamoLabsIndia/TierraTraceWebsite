@@ -258,8 +258,8 @@ export const FOOTER = {
       links: [
         { label: 'Our Story', to: 'about' },
         { label: 'Our Mission', to: 'mission' },
-        { label: 'Careers', to: null },
-        { label: 'Newsroom', to: null },
+        { label: 'Careers', to: 'https://namolabs.in/careers' },
+        { label: 'Newsroom', to: '/newsroom' },
       ],
     },
     {

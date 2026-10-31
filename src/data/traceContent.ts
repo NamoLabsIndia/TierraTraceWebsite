@@ -20,7 +20,7 @@ export const TRACE_HERO = {
   headline: ['Every product.', 'Every journey.'] as const,
   accent: 'Fully traceable.',
   body: 'Turn your supply chain data into a trusted Digital Product Passport.',
-  cta: { label: 'Explore platform', to: '/?s=solutions' },
+  cta: { label: 'Explore platform', to: 'solutions' },
   passport: {
     product: 'Cotton Crew Tee',
     lot: 'LOT-ARA-04-26805',

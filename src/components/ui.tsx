@@ -72,6 +72,14 @@ export function SmartLink({
   children: ReactNode;
 }) {
   const navigate = useNavigate();
+  if (/^https?:\/\//.test(target)) {
+    return (
+      <a href={target} target="_blank" rel="noopener noreferrer" className={className}>
+        {children}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    );
+  }
   if (target.startsWith('/')) {
     return (
       <Link to={target} className={className}>
@@ -129,7 +137,7 @@ export function Breadcrumb({ current }: { current: string }) {
           <ChevronRight className="h-3.5 w-3.5" />
         </li>
         <li>
-          <Link to="/?s=platform" className="hover:text-tt-ink">Platform</Link>
+          <Link to="/?s=solutions" className="hover:text-tt-ink">Platform</Link>
         </li>
         <li aria-hidden>
           <ChevronRight className="h-3.5 w-3.5" />

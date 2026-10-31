@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, Phone } from 'lucide-react';
 import logoLight from '../../assets/tierratrace-logo-light.png';
-import { CLOSING_CTA, FOOTER, PHOTO_CREDITS } from '../../data/siteContent';
-import { HERO } from '../../data/heroContent';
+import { CLOSING_CTA, FOOTER } from '../../data/siteContent';
 import { InView, Words } from '../../lib/motion';
 import { SmartLink } from '../ui';
 import './site-footer.css';
@@ -18,7 +17,7 @@ export function Footer() {
               to="/"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="ft-logo"
-              aria-label="TierraTrace home"
+              aria-label="TierraTrace by Namo Labs, home"
             >
               <img src={logoLight} alt="TierraTrace" width={360} height={163} loading="lazy" />
               <span>{FOOTER.parent}</span>
@@ -49,15 +48,9 @@ export function Footer() {
                 <ul aria-labelledby={`ft-${col.title}`}>
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      {l.to ? (
-                        <SmartLink target={l.to} className="ft-link">
-                          {l.label}
-                        </SmartLink>
-                      ) : (
-                        <span className="ft-link is-soon">
-                          {l.label} <em>Soon</em>
-                        </span>
-                      )}
+                      <SmartLink target={l.to} className="ft-link">
+                        {l.label}
+                      </SmartLink>
                     </li>
                   ))}
                 </ul>
@@ -68,22 +61,8 @@ export function Footer() {
 
         <p className="ft-legal">
           © {new Date().getFullYear()} Namo Labs India. All rights reserved.
-          {PHOTO_CREDITS.map((c) => (
-            <span key={c.href}>
-              {' · '}
-              <a href={c.href} target="_blank" rel="noreferrer">
-                {c.text}
-              </a>
-            </span>
-          ))}
-          {HERO.background.credit && (
-            <>
-              {' · '}
-              <a href={HERO.background.credit.href} target="_blank" rel="noreferrer">
-                {HERO.background.credit.text}
-              </a>
-            </>
-          )}
+          {' · '}
+          <Link to="/credits">Image credits</Link>
         </p>
 
         <h2 id="ft-title" className="sr-only">

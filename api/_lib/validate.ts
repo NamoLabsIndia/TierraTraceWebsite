@@ -24,7 +24,24 @@ export const PRODUCT_MODULES = [
   'This website',
 ] as const;
 
-export const INDUSTRIES = ['Steel & Aluminium', 'Textiles', 'Furniture', 'Tires', 'Chemicals', 'Paints & Lubricants', 'ICT', 'Electronics', 'Government / Regulator', 'Other'] as const;
+// First six = the industries the website promotes (APPROACH.industries titles in src/data/siteContent.ts;
+// `npm run check` fails if they drift). The rest are other regulated product groups people ask about.
+export const INDUSTRIES = [
+  'Textiles & Apparel',
+  'Automotive Supply Chains',
+  'Battery Manufacturing',
+  'Electronics & Semiconductors',
+  'Coffee & Indigenous Species',
+  'Consumer Goods',
+  'Steel & Aluminium',
+  'Furniture',
+  'Tires',
+  'Chemicals',
+  'Paints & Lubricants',
+  'ICT',
+  'Government / Regulator',
+  'Other',
+] as const;
 
 export const LIMITS = {
   name: 120,

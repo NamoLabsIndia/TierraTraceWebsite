@@ -58,6 +58,8 @@ body {
 
 /* Page wash — same soft green gradient as the tierratrace.in hero. */
 .tt-wash {
+  /* full-bleed sections use 50vw, which counts the scrollbar and would add sideways scroll; clip (unlike hidden) keeps sticky working */
+  overflow-x: clip;
   background:
     radial-gradient(60% 50% at 85% 10%, rgba(49, 195, 90, 0.12), transparent 70%),
     radial-gradient(50% 40% at 0% 30%, rgba(49, 195, 90, 0.08), transparent 70%),

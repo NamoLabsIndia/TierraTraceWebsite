@@ -1,23 +1,24 @@
-import { useEffect } from 'react';
 import { BookText, Clock, GitCompareArrows, MousePointerClick, Share2, ShieldCheck } from 'lucide-react';
 import { FeatureGrid, ProductHero } from '../../../components/product';
 import { CTA, MorePlatform } from '../../../components/Closing';
 import { MetricBoard } from './MetricBoard';
 import { Dashboards } from './Dashboards';
 import { Reports } from './Reports';
+import { usePageMeta } from '../../../lib/usePageMeta';
+
+const LEAD =
+  "TierraTrace Insights turns your traceability data into dashboards and reports — every metric defined, every chart drillable to its records, and nothing shown that wasn't actually measured.";
 
 // Content follows docs/prd/web-core.md §58–59 and docs/plan/web-insights-build-plan.md.
 export default function InsightsPage() {
-  useEffect(() => {
-    document.title = 'TierraTrace Insights — Analytics & supply chain intelligence';
-  }, []);
+  usePageMeta({ title: 'TierraTrace Insights — Analytics & supply chain intelligence', description: LEAD, path: '/platform/insights' });
   return (
     <>
       <ProductHero
         crumb="Insights"
         title="Analytics you can trust."
         accent="Because every number is real."
-        lead="TierraTrace Insights turns your traceability data into dashboards and reports — every metric defined, every chart drillable to its records, and nothing shown that wasn't actually measured."
+        lead={LEAD}
         proof={['Metric definitions built in', 'Drill to the exact record', 'Freshness always shown']}
         secondary={{ label: 'Explore dashboards', to: 'dashboards' }}
         visual={<MetricBoard />}

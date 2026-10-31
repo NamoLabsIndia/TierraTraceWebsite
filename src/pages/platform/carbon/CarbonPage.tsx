@@ -1,23 +1,24 @@
-import { useEffect } from 'react';
 import { Ban, BookOpenCheck, FileLock2, Layers3, ShieldCheck, Users } from 'lucide-react';
 import { FeatureGrid, ProductHero, StandardsStrip } from '../../../components/product';
 import { CTA, MorePlatform } from '../../../components/Closing';
 import { PcfCard } from './PcfCard';
 import { Lineage } from './Lineage';
 import { Trajectory } from './Trajectory';
+import { usePageMeta } from '../../../lib/usePageMeta';
+
+const LEAD =
+  'TierraTrace Carbon calculates emissions per batch, per machine and per kilometre from the same events that power traceability — then rolls them up to inventories that reconcile and down to passports that consumers can verify.';
 
 // Content follows docs/prd/web-carbon.md (§1–3, §8, §12.7–12.19).
 export default function CarbonPage() {
-  useEffect(() => {
-    document.title = 'TierraTrace Carbon — Carbon footprint & sustainability';
-  }, []);
+  usePageMeta({ title: 'TierraTrace Carbon — Carbon footprint & sustainability', description: LEAD, path: '/platform/carbon' });
   return (
     <>
       <ProductHero
         crumb="Carbon"
         title="Carbon you can audit."
         accent="Computed from what actually happened."
-        lead="TierraTrace Carbon calculates emissions per batch, per machine and per kilometre from the same events that power traceability — then rolls them up to inventories that reconcile and down to passports that consumers can verify."
+        lead={LEAD}
         proof={['Scope 1, 2 & 3 — all 15 categories', 'Batch-level product footprints', 'CSRD & CBAM ready']}
         secondary={{ label: 'Follow a number', to: 'lineage' }}
         visual={<PcfCard />}

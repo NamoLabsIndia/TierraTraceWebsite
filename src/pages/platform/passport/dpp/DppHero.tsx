@@ -81,7 +81,7 @@ function Hangtag() {
   return (
     <div className="dp-tag">
       <span className="dp-tag-hole" aria-hidden />
-      <img className="dp-tag-qr" src={DPP_ASSETS.qr} alt="QR code linking to the sample Digital Product Passport" />
+      <img className="dp-tag-qr" src={DPP_ASSETS.qr} alt="QR code linking to the sample Digital Product Passport" width={300} height={300} />
       <img className="dp-tag-logo" src={logo} alt="" width={360} height={163} />
       <p className="dp-tag-label">Demo passport</p>
     </div>

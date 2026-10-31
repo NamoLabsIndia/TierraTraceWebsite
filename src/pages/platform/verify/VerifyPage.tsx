@@ -1,23 +1,24 @@
-import { useEffect } from 'react';
 import { BellRing, FileArchive, Languages, Palette, QrCode, Webhook } from 'lucide-react';
 import { FeatureGrid, ProductHero, StandardsStrip } from '../../../components/product';
 import { CTA, MorePlatform } from '../../../components/Closing';
 import { VerdictPhone } from './VerdictPhone';
 import { Pipeline } from './Pipeline';
 import { Surfaces } from './Surfaces';
+import { usePageMeta } from '../../../lib/usePageMeta';
+
+const LEAD =
+  'TierraTrace Verify turns the QR on a label into something as trustworthy as a card chip. Anyone can scan it — and behind the answer stands a cryptographic chain they can check without trusting us.';
 
 // Content follows docs/prd/web-verify.md (§1–3, §12.1, §12.7, §12.8).
 export default function VerifyPage() {
-  useEffect(() => {
-    document.title = 'TierraTrace Verify — Supplier & product verification';
-  }, []);
+  usePageMeta({ title: 'TierraTrace Verify — Supplier & product verification', description: LEAD, path: '/platform/verify' });
   return (
     <>
       <ProductHero
         crumb="Verify"
         title="Verify it yourself."
         accent="In about two seconds."
-        lead="TierraTrace Verify turns the QR on a label into something as trustworthy as a card chip. Anyone can scan it — and behind the answer stands a cryptographic chain they can check without trusting us."
+        lead={LEAD}
         proof={['No account needed to scan', 'Fail-closed verdicts', 'Offline proof bundles']}
         secondary={{ label: 'See the eight checks', to: 'how-it-works' }}
         visual={<VerdictPhone />}

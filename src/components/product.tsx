@@ -49,6 +49,9 @@ export function ProductHero({
         <div className="tt-swap-enter mx-auto w-full min-w-0 max-w-[540px] [animation-delay:120ms] lg:mr-0">
           {visual}
           {hint && <p className="mt-8 text-center text-[13px] text-tt-muted">{hint}</p>}
+          <p className={`${hint ? 'mt-2' : 'mt-8'} text-center text-[12px] text-tt-muted`}>
+            Illustrative sample data — not a real customer, product or record.
+          </p>
         </div>
       </Container>
     </section>

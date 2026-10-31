@@ -7,8 +7,8 @@ import type { LegalDoc } from './types';
  * - Hosting: www.tierratrace.in is served by Vercel over HTTPS with HSTS (response headers).
  * - The website's own code sets no cookies and uses no localStorage/sessionStorage (source inspection);
  *   no analytics or advertising scripts are loaded.
- * - Third-party request: Google Fonts (index.html). Google's Fonts privacy FAQ states the API does not set
- *   cookies and receives the IP address, requested URL and HTTP headers to serve fonts.
+ * - Third-party requests: none from the browser. Fonts are self-hosted (@fontsource, bundled by Vite) since
+ *   31 October 2026; before that they loaded from Google Fonts.
  * - Personal data collected: the Contact form (name, work email, company, role, industry, message) and the
  *   Support form (name, business email, organisation, category, product/module, subject, description,
  *   privacy acknowledgement), sent to /api/support and emailed to the team via Resend when configured.
@@ -70,7 +70,7 @@ export const PRIVACY: LegalDoc = {
       id: 'technical',
       title: '6. Technical and usage information',
       body: [
-        { t: 'p', text: 'When you visit the website, our hosting provider processes technical information needed to deliver pages, such as your IP address, browser type and the pages requested. When pages load fonts from Google Fonts, Google receives your IP address, the requested URL and browser headers in order to serve the fonts.' },
+        { t: 'p', text: 'When you visit the website, our hosting provider processes technical information needed to deliver pages, such as your IP address, browser type and the pages requested. The fonts used on the website are served from the website itself, so loading them does not send your information to another company.' },
         { t: 'p', text: 'We do not use analytics or advertising tools on the website.' },
         { t: 'review', text: 'Hosting provider log contents and retention as configured for this project (Vercel), and whether any analytics are planned.' },
       ],
@@ -79,7 +79,7 @@ export const PRIVACY: LegalDoc = {
       id: 'cookies',
       title: '7. Cookies and similar technologies',
       body: [
-        { t: 'p', text: 'The website’s own code does not set cookies and does not store information in your browser. According to Google, the Google Fonts service does not set cookies.' },
+        { t: 'p', text: 'The website’s own code does not set cookies and does not store information in your browser.' },
         { t: 'review', text: 'Whether the hosting provider may set security or bot-protection cookies for this deployment, and whether a cookie notice is required as a result.' },
       ],
     },
@@ -116,7 +116,6 @@ export const PRIVACY: LegalDoc = {
           rows: [
             ['Vercel', 'Website hosting and the server function that receives form submissions.'],
             ['Resend', 'Delivering form submissions to our team by email, once configured.'],
-            ['Google (Google Fonts)', 'Serving the fonts used on the website.'],
           ],
         },
         { t: 'review', text: 'Data processing agreements with each provider, and the email mailbox provider used to receive and store enquiries.' },
@@ -196,7 +195,6 @@ export const PRIVACY: LegalDoc = {
     'Retention periods for enquiries and correspondence.',
     'Hosting (Vercel) log contents and retention; any security cookies set by the host.',
     'Data processing agreements with Vercel, Resend and the receiving mailbox provider; processing locations and transfer safeguards.',
-    'Whether Google Fonts should be self-hosted to avoid sending visitor IP addresses to Google.',
   ],
 };
 
