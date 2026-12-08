@@ -1,4 +1,4 @@
-import { ChartNoAxesCombined, CircleCheck, Eye, Leaf, PlugZap, Route, ShieldCheck, Sparkles } from 'lucide-react';
+import { ChartNoAxesCombined, CircleCheck, Eye, Globe, Leaf, PlugZap, Route, ShieldCheck, Sparkles } from 'lucide-react';
 
 export type Product = {
   slug: string;
@@ -12,6 +12,14 @@ export type Product = {
 };
 
 export const PRODUCTS: Product[] = [
+  {
+    slug: 'atlas',
+    name: 'Atlas',
+    tagline: 'Geospatial intelligence for land-use change, plot verification, and environmental risk.',
+    icon: Globe,
+    menuIcon: Globe,
+    ready: true,
+  },
   {
     slug: 'studio',
     name: 'Studio',

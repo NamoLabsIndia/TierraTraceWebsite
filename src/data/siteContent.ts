@@ -18,6 +18,7 @@ import indCoffee from '../assets/industries/coffee-provenance.webp';
 import indConsumer from '../assets/industries/consumer-goods.webp';
 import ctaEarth from '../assets/sections/cta-earth.webp';
 import footerWordmark from '../assets/sections/footer-wordmark.webp';
+import atlasHeroBg from '../assets/atlas/atlas-hero.avif';
 
 /**
  * Copy, links and imagery for the homepage sections below the hero, the footer and the closing CTA.
@@ -79,6 +80,13 @@ export const SOLUTIONS = {
       body: 'Connect product and material journeys across suppliers, manufacturing, distribution and downstream stakeholders.',
       to: '/platform/trace',
       image: { src: insightLogistics, alt: 'A container ship at sea' },
+    },
+    {
+      id: 'atlas',
+      title: 'TierraTrace Atlas',
+      body: 'Combine satellite imagery, LiDAR and spatial analysis to understand land-use change, verify plot boundaries and assess environmental risk.',
+      to: '/platform/atlas',
+      image: { src: atlasHeroBg, alt: 'Satellite view of dense forest transitioning into agricultural plots' },
     },
     {
       id: 'studio',
@@ -267,6 +275,7 @@ export const FOOTER = {
       links: [
         { label: 'Digital Product Passports', to: '/platform/passport' },
         { label: 'End-to-End Traceability', to: '/platform/trace' },
+        { label: 'TierraTrace Atlas', to: '/platform/atlas' },
         { label: 'TierraTrace Studio', to: '/platform/studio' },
         { label: 'Industries', to: 'industries' },
       ],

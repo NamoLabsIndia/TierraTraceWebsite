@@ -4,8 +4,8 @@ import { Nav } from './components/layout/Nav';
 import { Footer } from './components/layout/Footer';
 import { ScrollManager } from './components/layout/ScrollManager';
 import Home from './pages/home/Home';
-
 // Every other route loads on demand so the first visit doesn't download all product demos.
+const AtlasPage = lazy(() => import('./pages/platform/atlas/AtlasPage'));
 const StudioPage = lazy(() => import('./pages/platform/studio/StudioPage'));
 const PassportPage = lazy(() => import('./pages/platform/passport/PassportPage'));
 const TracePage = lazy(() => import('./pages/platform/trace/TracePage'));
@@ -47,6 +47,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/platform/atlas" element={<AtlasPage />} />
             <Route path="/platform/studio" element={<StudioPage />} />
             <Route path="/platform/passport" element={<PassportPage />} />
             <Route path="/solutions/digital-product-passport" element={<Navigate to="/platform/passport" replace />} />

@@ -1,0 +1,427 @@
+/*
+ * TierraTrace Atlas — two-section landing page.
+ * Frame 1: Full-bleed satellite hero with pixel-locked lime plot boundaries & dark-green left scrim.
+ * Frame 2: Solid deep forest-green differentiator section with interactive before/after comparison card.
+ */
+
+.at-page {
+  --at-lime: #c6f842;
+  --at-lime-hover: #d4fb63;
+  --at-forest: #061810;
+  --at-ink: #081710;
+  --at-max: 1440px;
+  --at-px: clamp(24px, 5vw, 72px);
+  background: var(--at-forest);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Frame 1 — Landing Hero
+   ========================================================================== */
+
+.at-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(720px, 88svh, 920px);
+  overflow: hidden;
+  background: var(--at-forest);
+}
+
+.at-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+
+/* Keeps the satellite photo and SVG plot-boundary overlay in one exact 1920x1095 coordinate box */
+.at-hero-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(max(100cqw, 100cqh * var(--at-ar)) + 2px);
+  aspect-ratio: var(--at-ar);
+  transform: translate(-50%, -50%);
+}
+
+.at-hero-img,
+.at-hero-plots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.at-hero-img {
+  object-fit: cover;
+  user-select: none;
+}
+
+.at-hero-plot {
+  fill: rgba(198, 248, 66, 0.06);
+  stroke: var(--at-lime);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.at-hero-plot--subtle {
+  fill: rgba(198, 248, 66, 0.03);
+  stroke: rgba(198, 248, 66, 0.78);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Subtle dark-green legibility overlay on the left; right-side agricultural fields remain bright */
+.at-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 22, 13, 0.74) 0%,
+    rgba(5, 22, 13, 0.52) 34%,
+    rgba(5, 22, 13, 0.16) 56%,
+    rgba(5, 22, 13, 0) 74%
+  );
+  pointer-events: none;
+}
+
+.at-hero-inner {
+  width: 100%;
+  max-width: var(--at-max);
+  margin-inline: auto;
+  padding: calc(env(safe-area-inset-top, 0px) + clamp(112px, 14vh, 148px)) var(--at-px) clamp(76px, 10vh, 120px);
+}
+
+.at-hero-copy {
+  max-width: 650px;
+}
+
+.at-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(12px, 0.95vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.at-eyebrow-bar {
+  display: inline-block;
+  width: 3px;
+  height: 1.15em;
+  border-radius: 1px;
+  background: var(--at-lime);
+  flex-shrink: 0;
+}
+
+.at-headline {
+  margin: clamp(18px, 2.2vh, 26px) 0 0;
+  font-family: 'Anton', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(3.25rem, 6.2vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: 0.006em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.28);
+}
+
+.at-headline > span {
+  display: block;
+}
+
+.at-lead {
+  margin: clamp(20px, 2.6vh, 28px) 0 0;
+  max-width: 520px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 400;
+  line-height: 1.52;
+}
+
+.at-lead > span {
+  display: block;
+}
+
+.at-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 30px;
+  margin-top: clamp(28px, 3.8vh, 42px);
+}
+
+.at-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--at-lime);
+  color: var(--at-ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    transform 160ms var(--ease-out-strong, ease);
+}
+
+.at-btn-primary:hover {
+  background: var(--at-lime-hover);
+}
+
+.at-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.at-btn-arrow {
+  transition: transform 220ms var(--ease-out-strong, ease);
+}
+
+.at-btn-primary:hover .at-btn-arrow {
+  transform: translateX(3px);
+}
+
+.at-link-explore {
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 5px;
+  border-bottom: 1.5px solid var(--at-lime);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    opacity 180ms ease,
+    border-color 180ms ease;
+}
+
+.at-link-explore:hover {
+  opacity: 0.84;
+  border-bottom-color: #fff;
+}
+
+.at-page :focus-visible {
+  outline: 2px solid var(--at-lime);
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Frame 2 — Differentiator Section
+   ========================================================================== */
+
+.at-diff {
+  background: var(--at-forest);
+  color: #fff;
+}
+
+.at-diff-inner {
+  max-width: var(--at-max);
+  margin-inline: auto;
+  padding: clamp(76px, 8.5vw, 128px) var(--at-px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(40px, 5.5vw, 88px);
+}
+
+.at-diff-accent {
+  width: 44px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--at-lime);
+  margin-bottom: 24px;
+}
+
+.at-diff-title {
+  margin: 0;
+  font-size: clamp(2.25rem, 3.6vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+
+.at-diff-title > span {
+  display: block;
+}
+
+.at-diff-body {
+  margin: 24px 0 0;
+  max-width: 390px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(16px, 1.25vw, 18.5px);
+  font-weight: 400;
+  line-height: 1.62;
+}
+
+/* Interactive Before / After Satellite Comparison Card */
+
+.at-compare {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0a2015;
+  user-select: none;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.at-compare-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.at-compare-img--before {
+  clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+}
+
+.at-compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.92);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.at-compare-handle {
+  position: absolute;
+  top: 50%;
+  left: var(--split, 50%);
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--at-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.36);
+  pointer-events: none;
+  z-index: 3;
+  transition: transform 140ms ease;
+}
+
+.at-compare:active .at-compare-handle {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.at-compare:has(.at-compare-range:focus-visible) .at-compare-handle {
+  outline: 3px solid var(--at-lime);
+  outline-offset: 3px;
+}
+
+.at-compare-badge {
+  position: absolute;
+  bottom: 18px;
+  z-index: 2;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(6, 20, 13, 0.68);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.at-compare-badge--before {
+  left: 18px;
+}
+
+.at-compare-badge--after {
+  right: 18px;
+}
+
+.at-compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 4;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .at-hero {
+    min-height: clamp(620px, 82svh, 760px);
+  }
+
+  .at-hero-scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 22, 13, 0.8) 0%,
+      rgba(5, 22, 13, 0.6) 55%,
+      rgba(5, 22, 13, 0.25) 100%
+    );
+  }
+
+  .at-diff-inner {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .at-diff-body {
+    max-width: 52ch;
+  }
+}
+
+@media (max-width: 560px) {
+  .at-lead > span {
+    display: inline;
+  }
+
+  .at-lead > span::after {
+    content: ' ';
+  }
+
+  .at-compare-badge {
+    bottom: 12px;
+    padding: 5px 11px;
+    font-size: 11px;
+  }
+
+  .at-compare-badge--before {
+    left: 12px;
+  }
+
+  .at-compare-badge--after {
+    right: 12px;
+  }
+}

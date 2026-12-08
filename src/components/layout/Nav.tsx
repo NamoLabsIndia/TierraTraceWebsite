@@ -14,16 +14,17 @@ const LINKS = [
   { label: 'Compliance', to: 'compliance' },
   { label: 'Insights', to: 'insights' },
 ];
-/** The three solutions behind "Solutions"; each routes to its existing product page. */
+/** The solutions behind "Solutions"; each routes to its existing product page. */
 const SOLUTIONS = [
   { label: 'Digital Product Passports', to: '/platform/passport' },
   { label: 'End-to-End Traceability', to: '/platform/trace' },
+  { label: 'TierraTrace Atlas', to: '/platform/atlas' },
   { label: 'TierraTrace Studio', to: '/platform/studio' },
 ];
 const SALES = { label: 'Contact sales', to: '/contact' };
 const PILOT = { label: 'Request pilot', to: '/contact?s=pilot' };
 /** Pages that open with a full-bleed hero ([data-hero]); the header floats over them. */
-const OVERLAY_ROUTES = new Set(['/', '/platform/studio', '/platform/passport', '/platform/trace']);
+const OVERLAY_ROUTES = new Set(['/', '/platform/atlas', '/platform/studio', '/platform/passport', '/platform/trace']);
 
 /**
  * Translucent pill header, shared by every page. On the homepage it floats over the full-bleed hero
