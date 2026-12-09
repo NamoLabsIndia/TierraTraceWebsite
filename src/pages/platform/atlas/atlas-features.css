@@ -1,0 +1,551 @@
+/*
+ * TierraTrace Atlas — More Features ("More Than Canopy Monitoring: Your Complete EUDR Stack").
+ * Green-and-white TierraTrace editorial cards with dark-emerald product UI previews.
+ */
+
+.af {
+  background: #ffffff;
+  color: #101512;
+}
+
+.af-inner {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(56px, 7vw, 108px) clamp(16px, 5vw, 72px);
+}
+
+/* ---------- header ---------- */
+
+.af-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.af-head-copy {
+  max-width: 880px;
+}
+
+.af-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.2vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+  color: #101512;
+}
+
+.af-title > span {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .af-title > span {
+    white-space: nowrap;
+  }
+}
+
+.af-lead {
+  margin: 18px 0 0;
+  max-width: 660px;
+  color: #4f5451;
+  font-size: clamp(15px, 1.1vw, 16.5px);
+  line-height: 1.62;
+}
+
+.af-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.af-nav-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid #dde6e0;
+  background: #f6f9f7;
+  color: #101512;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.af-nav-btn:hover {
+  background: #effaf2;
+  border-color: #17803a;
+  color: #17803a;
+}
+
+/* ---------- 4-card grid ---------- */
+
+.af-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 22px);
+  margin-top: clamp(36px, 4vw, 52px);
+}
+
+.af-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f5f8f6;
+  border: 1px solid #e6eee9;
+}
+
+/* Dark charcoal-to-emerald visual header */
+.af-visual {
+  position: relative;
+  aspect-ratio: 16 / 10.6;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(64% 80% at 80% 88%, rgba(28, 148, 82, 0.36) 0%, rgba(10, 42, 26, 0) 76%),
+    linear-gradient(135deg, #070d0a 0%, #0b2016 62%, #0f3a26 100%);
+}
+
+/* Mock UI frame inside each visual header */
+.af-ui {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: #121816;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 9.5px;
+  line-height: 1.25;
+}
+
+.af-ui--map {
+  flex-direction: row;
+  padding: 6px;
+  gap: 6px;
+}
+
+.af-ui-sidebar {
+  width: 39%;
+  background: #18201d;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  padding: 7px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.af-ui-side-head {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.af-ui-side-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3.5px 5px;
+  border-radius: 4px;
+  font-size: 8.5px;
+  color: rgba(255, 255, 255, 0.68);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.af-ui-side-item.is-active {
+  background: rgba(49, 195, 90, 0.14);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.af-ui-sdot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #31c35a;
+  flex-shrink: 0;
+}
+
+.af-ui-sdot--dim {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.af-ui-side-foot {
+  margin-top: auto;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(49, 195, 90, 0.16);
+  color: #86efac;
+  font-size: 8px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.af-ui-mapframe {
+  position: relative;
+  flex: 1;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.af-ui-mapframe img,
+.af-ui-mapsvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.af-ui-maptag {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(8, 22, 15, 0.8);
+  border: 1px solid rgba(49, 195, 90, 0.45);
+  color: #86efac;
+  font-size: 7.5px;
+  font-weight: 600;
+}
+
+.af-ui-mapcoord {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(8, 22, 15, 0.78);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 7.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.af-ui-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.af-ui-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.af-ui-title {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: -0.01em;
+}
+
+.af-ui-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #31c35a;
+}
+
+.af-ui-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(49, 195, 90, 0.16);
+  color: #86efac;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.af-ui-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.af-ui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.af-ui-label {
+  font-size: 7.5px;
+  color: rgba(255, 255, 255, 0.54);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.af-ui-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.af-ui-input {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 8.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.af-ui-submit {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.af-ui-hint {
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.af-ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  background: #31c35a;
+  color: #07190e;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.af-ui-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  justify-content: center;
+}
+
+.af-ui-checkrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5.5px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.af-ui-checkbadge {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #31c35a;
+  color: #07190e;
+  flex-shrink: 0;
+}
+
+.af-ui-checkbadge--dim {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.af-ui-checktext {
+  flex: 1;
+  font-size: 8.5px;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.af-ui-tag {
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  background: rgba(49, 195, 90, 0.16);
+  color: #86efac;
+  font-size: 7.5px;
+  font-weight: 600;
+}
+
+.af-ui-tag--dim {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.af-ui-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+
+.af-ui-row {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4.5px 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 8.5px;
+}
+
+.af-ui-row--head {
+  background: transparent;
+  padding: 0 7px 2px;
+  font-size: 7.5px;
+  color: rgba(255, 255, 255, 0.48);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.af-ui-mono {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  font-variant-numeric: tabular-nums;
+}
+
+.af-ui-cell {
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.af-ui-status {
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  font-size: 7.5px;
+  font-weight: 600;
+}
+
+.af-ui-status.is-ok {
+  background: rgba(49, 195, 90, 0.16);
+  color: #86efac;
+}
+
+.af-ui-status.is-warn {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+}
+
+/* Card text body */
+.af-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 22px 24px;
+}
+
+.af-card-title {
+  margin: 0;
+  font-size: clamp(1.12rem, 1.32vw, 1.32rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: #101512;
+}
+
+.af-card-text {
+  margin: 12px 0 0;
+  color: #4f5451;
+  font-size: 14px;
+  line-height: 1.58;
+}
+
+.af-more {
+  margin-top: auto;
+  padding-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #101512;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.af-more:hover {
+  color: #17803a;
+}
+
+.af-more-circle {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #e3ece6;
+  color: #101512;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms var(--ease-out-strong, ease);
+}
+
+.af-more:hover .af-more-circle {
+  background: #17803a;
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1180px) {
+  .af-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .af-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .af-card {
+    flex: 0 0 min(320px, calc(100vw - 44px));
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 720px) {
+  .af-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

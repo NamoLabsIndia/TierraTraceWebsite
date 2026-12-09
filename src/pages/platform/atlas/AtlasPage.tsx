@@ -2,7 +2,9 @@ import { useId, useState, useEffect, type CSSProperties } from 'react';
 import { ArrowRight, ChevronDown, Database, FileSearch, FileX2, Globe, Sprout } from 'lucide-react';
 import atlasHeroBg from '../../../assets/atlas/atlas-hero.avif';
 import { SmartLink } from '../../../components/ui';
+import { AtlasFeaturesSection } from './AtlasFeaturesSection';
 import { AtlasWorkflowSection } from './AtlasWorkflowSection';
+import { AtlasWorkspaceDemo } from './AtlasWorkspaceDemo';
 import './atlas.css';
 
 const HERO_WIDTH = 1920;
@@ -180,8 +182,10 @@ export default function AtlasPage() {
     <div className="at-page">
       <AtlasHero />
       <AtlasChallengeSection />
+      <AtlasWorkspaceDemo />
       <AtlasWorkflowSection />
       <AtlasAudiencesSection />
+      <AtlasFeaturesSection />
       <AtlasCtaSection />
       <AtlasFaqSection />
     </div>
@@ -316,63 +320,67 @@ function AtlasAudiencesSection() {
   );
 }
 
-/** Frame 4b — Full-width TierraTrace emerald-to-charcoal CTA banner after Audiences. */
+/** Frame 4b — Rounded TierraTrace emerald-to-charcoal CTA card on a white background. */
 function AtlasCtaSection() {
   return (
     <section className="at-cta" aria-labelledby="at-cta-title">
-      <div className="at-cta-bg" aria-hidden="true">
-        <svg className="at-cta-grid" viewBox="0 0 640 360" fill="none" preserveAspectRatio="xMaxYMid slice">
-          <defs>
-            <polygon id="at-cta-pent" points="7,0 13.7,4.8 11.1,12.7 2.9,12.7 0.3,4.8" />
-          </defs>
-          <g fill="rgba(255, 255, 255, 0.14)">
-            <use href="#at-cta-pent" x="210" y="18" />
-            <use href="#at-cta-pent" x="224" y="4" />
-            <use href="#at-cta-pent" x="440" y="22" />
-            <use href="#at-cta-pent" x="506" y="48" />
-            <use href="#at-cta-pent" x="520" y="34" />
-            <use href="#at-cta-pent" x="556" y="8" />
-            <use href="#at-cta-pent" x="296" y="154" />
-            <use href="#at-cta-pent" x="310" y="140" />
-            <use href="#at-cta-pent" x="382" y="168" />
-            <use href="#at-cta-pent" x="396" y="154" />
-            <use href="#at-cta-pent" x="410" y="140" />
-            <use href="#at-cta-pent" x="588" y="128" />
-            <use href="#at-cta-pent" x="602" y="114" />
-            <use href="#at-cta-pent" x="616" y="100" />
-            <use href="#at-cta-pent" x="116" y="182" />
-            <use href="#at-cta-pent" x="130" y="168" />
-            <use href="#at-cta-pent" x="60" y="256" />
-            <use href="#at-cta-pent" x="74" y="242" />
-            <use href="#at-cta-pent" x="206" y="328" />
-            <use href="#at-cta-pent" x="220" y="314" />
-            <use href="#at-cta-pent" x="234" y="300" />
-            <use href="#at-cta-pent" x="488" y="220" />
-            <use href="#at-cta-pent" x="524" y="316" />
-            <use href="#at-cta-pent" x="538" y="302" />
-          </g>
-        </svg>
-      </div>
+      <div className="at-cta-wrap">
+        <div className="at-cta-card">
+          <div className="at-cta-bg" aria-hidden="true">
+            <svg className="at-cta-grid" viewBox="0 0 640 360" fill="none" preserveAspectRatio="xMaxYMid slice">
+              <defs>
+                <polygon id="at-cta-pent" points="7,0 13.7,4.8 11.1,12.7 2.9,12.7 0.3,4.8" />
+              </defs>
+              <g fill="rgba(255, 255, 255, 0.14)">
+                <use href="#at-cta-pent" x="210" y="18" />
+                <use href="#at-cta-pent" x="224" y="4" />
+                <use href="#at-cta-pent" x="440" y="22" />
+                <use href="#at-cta-pent" x="506" y="48" />
+                <use href="#at-cta-pent" x="520" y="34" />
+                <use href="#at-cta-pent" x="556" y="8" />
+                <use href="#at-cta-pent" x="296" y="154" />
+                <use href="#at-cta-pent" x="310" y="140" />
+                <use href="#at-cta-pent" x="382" y="168" />
+                <use href="#at-cta-pent" x="396" y="154" />
+                <use href="#at-cta-pent" x="410" y="140" />
+                <use href="#at-cta-pent" x="588" y="128" />
+                <use href="#at-cta-pent" x="602" y="114" />
+                <use href="#at-cta-pent" x="616" y="100" />
+                <use href="#at-cta-pent" x="116" y="182" />
+                <use href="#at-cta-pent" x="130" y="168" />
+                <use href="#at-cta-pent" x="60" y="256" />
+                <use href="#at-cta-pent" x="74" y="242" />
+                <use href="#at-cta-pent" x="206" y="328" />
+                <use href="#at-cta-pent" x="220" y="314" />
+                <use href="#at-cta-pent" x="234" y="300" />
+                <use href="#at-cta-pent" x="488" y="220" />
+                <use href="#at-cta-pent" x="524" y="316" />
+                <use href="#at-cta-pent" x="538" y="302" />
+              </g>
+            </svg>
+          </div>
 
-      <div className="at-cta-inner">
-        <div className="at-cta-copy">
-          <h2 id="at-cta-title" className="at-cta-title">
-            <span>Experience What Streamlined</span>
-            <span>EUDR Readiness Looks Like</span>
-          </h2>
-          <p className="at-cta-body">
-            Whether you’re ready to launch a pilot or want to see how TierraTrace Atlas fits your sourcing workflows,
-            our team makes geospatial due diligence simpler, faster, and audit-ready.
-          </p>
-          <div className="at-cta-actions">
-            <SmartLink target="/contact" className="at-cta-btn at-cta-btn--solid">
-              Contact us
-              <ArrowRight className="at-cta-arrow h-4 w-4" aria-hidden="true" />
-            </SmartLink>
-            <SmartLink target="/contact?s=pilot" className="at-cta-btn at-cta-btn--ghost">
-              Request a pilot
-              <ArrowRight className="at-cta-arrow h-4 w-4" aria-hidden="true" />
-            </SmartLink>
+          <div className="at-cta-inner">
+            <div className="at-cta-copy">
+              <h2 id="at-cta-title" className="at-cta-title">
+                <span>Experience What Streamlined</span>
+                <span>EUDR Readiness Looks Like</span>
+              </h2>
+              <p className="at-cta-body">
+                Whether you’re ready to launch a pilot or want to see how TierraTrace Atlas fits your sourcing
+                workflows, our team makes geospatial due diligence simpler, faster, and audit-ready.
+              </p>
+              <div className="at-cta-actions">
+                <SmartLink target="/contact" className="at-cta-btn at-cta-btn--solid">
+                  Contact us
+                  <ArrowRight className="at-cta-arrow h-4 w-4" aria-hidden="true" />
+                </SmartLink>
+                <SmartLink target="/contact?s=pilot" className="at-cta-btn at-cta-btn--ghost">
+                  Request a pilot
+                  <ArrowRight className="at-cta-arrow h-4 w-4" aria-hidden="true" />
+                </SmartLink>
+              </div>
+            </div>
           </div>
         </div>
       </div>

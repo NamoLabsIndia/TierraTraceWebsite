@@ -83,9 +83,11 @@ export function AtlasWorkflowSection() {
 
   return (
     <section className="aw" aria-labelledby="aw-title">
-      <div className="aw-bg" aria-hidden="true" />
+      <div className="aw-wrap">
+        <div className="aw-card">
+          <div className="aw-bg" aria-hidden="true" />
 
-      <div className="aw-inner">
+          <div className="aw-inner">
         <header className="aw-head">
           <h2 id="aw-title" className="aw-title">
             How TierraTrace Atlas™ works
@@ -324,6 +326,8 @@ export function AtlasWorkflowSection() {
             </li>
           ))}
         </ol>
+          </div>
+        </div>
       </div>
     </section>
   );
