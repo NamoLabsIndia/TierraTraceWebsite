@@ -1,48 +1,24 @@
 /*
  * TierraTrace Atlas — Workflow section ("How TierraTrace Atlas™ works").
- * Deep charcoal-to-emerald-teal ambient background with sleek translucent teal-emerald glass cards,
- * emerald gradient hub, and crisp white connected timeline.
+ * Clean white background with emerald-teal centerpiece hub, crisp green-tinted workflow cards,
+ * and connected step timeline.
  */
 
 .aw {
-  background: #ffffff;
-  padding: clamp(16px, 2.5vw, 32px) clamp(16px, 5vw, 72px);
-}
-
-.aw-wrap {
-  max-width: 1440px;
-  margin-inline: auto;
-}
-
-.aw-card {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 28px;
-  background: #070d0b;
-  color: #fff;
-  box-shadow: 0 24px 56px -24px rgba(7, 24, 15, 0.28);
+  background: #ffffff;
+  color: #101512;
 }
 
-.aw-card :focus-visible {
-  outline: 2px solid #c6f842;
+.aw :focus-visible {
+  outline: 2px solid #17803a;
   outline-offset: 3px;
 }
 
-/* Deep charcoal-black sweeping into luminous emerald-teal on the center-right */
-.aw-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(56% 62% at 68% 48%, rgba(20, 96, 78, 0.58) 0%, rgba(12, 54, 44, 0.28) 46%, rgba(7, 13, 11, 0) 78%),
-    radial-gradient(48% 54% at 38% 66%, rgba(15, 72, 56, 0.36) 0%, rgba(7, 13, 11, 0) 72%),
-    linear-gradient(125deg, #070c0a 0%, #0a1a15 48%, #0e342b 100%);
-  pointer-events: none;
-}
-
 .aw-inner {
-  padding: clamp(38px, 3.8vw, 54px) clamp(20px, 2.8vw, 40px) clamp(36px, 3.6vw, 52px);
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(48px, 5vw, 76px) clamp(16px, 5vw, 72px) clamp(48px, 5vw, 76px);
 }
 
 /* ---------- header ---------- */
@@ -59,14 +35,14 @@
   font-weight: 500;
   line-height: 1.06;
   letter-spacing: -0.036em;
-  color: #fff;
+  color: #101512;
   text-wrap: balance;
 }
 
 /* ---------- left-to-right pipeline ---------- */
 
 .aw-flow {
-  margin-top: clamp(28px, 3vw, 40px);
+  margin-top: clamp(30px, 3.2vw, 44px);
   display: grid;
   grid-template-columns:
     minmax(188px, 1.04fr)
@@ -79,14 +55,7 @@
   align-items: center;
 }
 
-.aw-stage {
-  transition:
-    transform 280ms var(--ease-out-strong, ease),
-    border-color 260ms ease,
-    box-shadow 300ms ease;
-}
-
-/* Stage 1: Framed translucent bezel data source tiles (keeping existing imagery) */
+/* Stage 1: Framed data source tiles */
 .aw-sources {
   display: flex;
   flex-direction: column;
@@ -99,11 +68,9 @@
   padding: 5px;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.65);
+  border: 1px solid #d7e5dc;
+  background: #f5f8f6;
+  box-shadow: 0 10px 24px -16px rgba(10, 34, 20, 0.16);
 }
 
 .aw-source-img {
@@ -139,7 +106,7 @@
 .aw-source-icon {
   width: 14px;
   height: 14px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
   flex-shrink: 0;
 }
 
@@ -167,19 +134,19 @@
 
 .aw-wire {
   fill: none;
-  stroke: rgba(160, 220, 204, 0.22);
-  stroke-width: 1.4;
+  stroke: #c7d9ce;
+  stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
 
 .aw-pulse {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.78);
-  stroke-width: 1.6;
+  stroke: #17803a;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-dasharray: 18 140;
   stroke-dashoffset: 158;
-  opacity: 0.72;
+  opacity: 0.75;
   vector-effect: non-scaling-stroke;
   animation: aw-flow-pulse 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
@@ -210,10 +177,10 @@
 }
 
 .aw-dot {
-  fill: rgba(255, 255, 255, 0.88);
+  fill: #17803a;
 }
 
-/* Stage 2: Emerald-to-teal gradient analysis hub (matching the reference centerpiece) */
+/* Stage 2: Emerald-to-teal gradient analysis hub */
 .aw-hub {
   position: relative;
   display: flex;
@@ -225,10 +192,8 @@
   min-height: 182px;
   border-radius: 22px;
   background: linear-gradient(135deg, #1cb869 0%, #109b7c 56%, #0d827a 100%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 22px 48px -18px rgba(10, 128, 96, 0.45);
+  border: 1px solid rgba(16, 155, 124, 0.25);
+  box-shadow: 0 20px 44px -20px rgba(13, 130, 122, 0.42);
 }
 
 .aw-hub-icon {
@@ -255,10 +220,10 @@
 .aw-hub-sub {
   margin: 5px 0 0;
   font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.88);
 }
 
-/* Stage 3: Stacked translucent emerald-teal glass bars (like the reference detection rows) */
+/* Stage 3: Stacked soft emerald-tinted glass bars */
 .aw-findings {
   display: flex;
   flex-direction: column;
@@ -275,19 +240,16 @@
   width: 100%;
   padding: 14px 16px;
   border-radius: 12px;
-  border: 1px solid rgba(110, 218, 190, 0.16);
-  background: rgba(22, 102, 84, 0.36);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  color: #fff;
+  border: 1px solid #d5e6dc;
+  background: #f3faf6;
+  color: #101512;
   text-align: left;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .aw-finding-row.is-layer-on {
-  background: rgba(26, 116, 94, 0.44);
-  border-color: rgba(130, 228, 200, 0.28);
+  background: #eaf7ef;
+  border-color: #b7dec6;
 }
 
 .aw-finding-icon {
@@ -296,9 +258,9 @@
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.92);
+  background: #dff3e6;
+  border: 1px solid #c7e6d3;
+  color: #17803a;
   flex-shrink: 0;
 }
 
@@ -307,7 +269,7 @@
   min-width: 0;
   font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.94);
+  color: #101512;
   white-space: nowrap;
 }
 
@@ -320,31 +282,27 @@
 }
 
 .aw-badge--neutral {
-  background: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.88);
+  background: #e6efe9;
+  color: #3a4a41;
 }
 
 .aw-badge--lime {
-  background: rgba(255, 255, 255, 0.92);
-  color: #0b241d;
+  background: #17803a;
+  color: #ffffff;
 }
 
 .aw-badge--warm {
-  background: rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.9);
+  background: #fdf3dc;
+  color: #8a5a00;
 }
 
-/* Stage 4: Translucent teal-emerald glass geospatial map panel */
+/* Stage 4: Clean geospatial map panel */
 .aw-map-card {
   padding: 12px;
   border-radius: 18px;
-  background: rgba(20, 74, 62, 0.36);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(130, 224, 198, 0.18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 24px 52px -24px rgba(0, 0, 0, 0.7);
+  background: #f5f9f6;
+  border: 1px solid #d7e5dc;
+  box-shadow: 0 18px 40px -24px rgba(10, 34, 20, 0.16);
 }
 
 .aw-map-viewport {
@@ -352,8 +310,8 @@
   aspect-ratio: 16 / 10.4;
   border-radius: 12px;
   overflow: hidden;
-  background: #0a1f19;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #e6efe9;
+  border: 1px solid #d7e5dc;
 }
 
 .aw-map-canvas {
@@ -386,7 +344,7 @@
 }
 
 .aw-plot-poly {
-  fill: rgba(255, 255, 255, 0.16);
+  fill: rgba(255, 255, 255, 0.18);
   stroke: rgba(255, 255, 255, 0.94);
   stroke-width: 2;
   stroke-linejoin: round;
@@ -402,10 +360,10 @@
   flex-direction: column;
   border-radius: 9px;
   overflow: hidden;
-  background: rgba(8, 28, 23, 0.78);
+  background: rgba(255, 255, 255, 0.92);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(16, 21, 18, 0.1);
 }
 
 .aw-map-btn {
@@ -415,18 +373,12 @@
   height: 28px;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.88);
+  color: #101512;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
 }
 
 .aw-map-btn + .aw-map-btn {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.aw-map-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
+  border-top: 1px solid rgba(16, 21, 18, 0.08);
 }
 
 /* Layer legend */
@@ -440,10 +392,10 @@
   gap: 6px;
   padding: 9px 11px;
   border-radius: 10px;
-  background: rgba(8, 28, 23, 0.8);
+  background: rgba(255, 255, 255, 0.94);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(16, 21, 18, 0.1);
 }
 
 .aw-legend-item {
@@ -453,16 +405,11 @@
   padding: 0;
   border: 0;
   background: none;
-  color: rgba(255, 255, 255, 0.86);
+  color: #1f2b24;
   font-size: 11.5px;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
-  transition: color 160ms ease;
-}
-
-.aw-legend-item:hover {
-  color: #fff;
 }
 
 .aw-check {
@@ -471,21 +418,20 @@
   width: 15px;
   height: 15px;
   border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  border: 1px solid #c2d4c8;
+  background: #ffffff;
+  color: #ffffff;
 }
 
 .aw-check.is-checked {
-  background: rgba(255, 255, 255, 0.24);
-  border-color: rgba(255, 255, 255, 0.5);
+  background: #42594b;
+  border-color: #42594b;
 }
 
 .aw-check.is-lime {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #0b241d;
+  background: #17803a;
+  border-color: #17803a;
+  color: #ffffff;
 }
 
 /* Map footer summary */
@@ -502,7 +448,7 @@
   height: 48px;
   border-radius: 8px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid #d7e5dc;
   flex-shrink: 0;
 }
 
@@ -517,13 +463,13 @@
   margin: 0;
   font-size: 12.5px;
   font-weight: 600;
-  color: #fff;
+  color: #101512;
 }
 
 .aw-map-summary-line {
   margin: 2px 0 0;
   font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.68);
+  color: #5b6660;
 }
 
 /* ---------- bottom 4 connected steps ---------- */
@@ -533,13 +479,13 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
-  margin: clamp(28px, 3vw, 40px) auto 0;
+  margin: clamp(30px, 3.2vw, 44px) auto 0;
   padding: 0;
   list-style: none;
   max-width: 1180px;
 }
 
-/* Crisp white horizontal rail through the 4 step nodes (like the reference) */
+/* Horizontal rail through the 4 step nodes */
 .aw-steps::before {
   content: '';
   position: absolute;
@@ -547,7 +493,7 @@
   left: 12.5%;
   right: 12.5%;
   height: 1.5px;
-  background: rgba(255, 255, 255, 0.7);
+  background: #cde0d4;
 }
 
 .aw-step {
@@ -568,21 +514,21 @@
   width: 26px;
   height: 26px;
   border-radius: 999px;
-  background: #0b241d;
-  border: 2px solid #ffffff;
+  background: #ffffff;
+  border: 2px solid #17803a;
 }
 
 .aw-step-dot {
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  background: #ffffff;
+  background: #17803a;
 }
 
 .aw-step-label {
   font-size: clamp(13.5px, 1.05vw, 15px);
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.86);
+  color: #2f3a34;
   line-height: 1.38;
 }
 
@@ -613,10 +559,6 @@
 }
 
 @media (max-width: 720px) {
-  .aw-card {
-    border-radius: 20px;
-  }
-
   .aw-sources {
     grid-template-columns: 1fr;
   }
@@ -633,7 +575,7 @@
 
 @media (max-width: 560px) {
   .aw-inner {
-    padding: 28px 16px 30px;
+    padding: 36px 16px 40px;
   }
 
   .aw-finding-row {
@@ -669,7 +611,7 @@
     gap: 8px 14px;
     border-radius: 0;
     border: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid #d7e5dc;
     padding: 10px 12px;
   }
 
@@ -678,7 +620,71 @@
   }
 }
 
+/* ---------- sequential one-by-one scroll reveal ---------- */
+
+.aw-head,
+.aw-source-card,
+.aw-conn,
+.aw-hub,
+.aw-finding-row,
+.aw-map-card,
+.aw-step {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aw-conn {
+  transform: translateX(-8px);
+}
+
+.aw-hub {
+  transform: translateY(12px) scale(0.96);
+}
+
+.aw.is-visible .aw-head,
+.aw.is-visible .aw-source-card,
+.aw.is-visible .aw-conn,
+.aw.is-visible .aw-hub,
+.aw.is-visible .aw-finding-row,
+.aw.is-visible .aw-map-card,
+.aw.is-visible .aw-step {
+  opacity: 1;
+  transform: none;
+}
+
+.aw.is-visible .aw-head { transition-delay: 0ms; }
+.aw.is-visible .aw-source-card:nth-child(1) { transition-delay: 140ms; }
+.aw.is-visible .aw-source-card:nth-child(2) { transition-delay: 210ms; }
+.aw.is-visible .aw-source-card:nth-child(3) { transition-delay: 280ms; }
+.aw.is-visible .aw-conn--merge { transition-delay: 380ms; }
+.aw.is-visible .aw-hub { transition-delay: 480ms; }
+.aw.is-visible .aw-hub + .aw-conn--line { transition-delay: 600ms; }
+.aw.is-visible .aw-finding-row:nth-child(1) { transition-delay: 700ms; }
+.aw.is-visible .aw-finding-row:nth-child(2) { transition-delay: 780ms; }
+.aw.is-visible .aw-finding-row:nth-child(3) { transition-delay: 860ms; }
+.aw.is-visible .aw-findings + .aw-conn--line { transition-delay: 960ms; }
+.aw.is-visible .aw-map-card { transition-delay: 1060ms; }
+.aw.is-visible .aw-step:nth-child(1) { transition-delay: 1180ms; }
+.aw.is-visible .aw-step:nth-child(2) { transition-delay: 1280ms; }
+.aw.is-visible .aw-step:nth-child(3) { transition-delay: 1380ms; }
+.aw.is-visible .aw-step:nth-child(4) { transition-delay: 1480ms; }
+
 @media (prefers-reduced-motion: reduce) {
+  .aw-head,
+  .aw-source-card,
+  .aw-conn,
+  .aw-hub,
+  .aw-finding-row,
+  .aw-map-card,
+  .aw-step {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .aw-pulse {
     animation: none;
     opacity: 0;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Check,
@@ -70,6 +70,8 @@ const FINDINGS: {
 ];
 
 export function AtlasWorkflowSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [layers, setLayers] = useState<Record<LayerKey, boolean>>({
     boundary: true,
@@ -77,17 +79,32 @@ export function AtlasWorkflowSection() {
     changeLayer: false,
   });
 
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || !('IntersectionObserver' in window)) {
+      setVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.16 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const toggleLayer = (key: LayerKey) => {
     setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
   return (
-    <section className="aw" aria-labelledby="aw-title">
-      <div className="aw-wrap">
-        <div className="aw-card">
-          <div className="aw-bg" aria-hidden="true" />
-
-          <div className="aw-inner">
+    <section ref={sectionRef} className={`aw ${visible ? 'is-visible' : ''}`} aria-labelledby="aw-title">
+      <div className="aw-inner">
         <header className="aw-head">
           <h2 id="aw-title" className="aw-title">
             How TierraTrace Atlas™ works
@@ -326,8 +343,6 @@ export function AtlasWorkflowSection() {
             </li>
           ))}
         </ol>
-          </div>
-        </div>
       </div>
     </section>
   );
