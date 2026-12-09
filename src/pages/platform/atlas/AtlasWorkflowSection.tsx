@@ -70,7 +70,6 @@ const FINDINGS: {
 ];
 
 export function AtlasWorkflowSection() {
-  const [activeStage, setActiveStage] = useState<number | null>(null);
   const [zoom, setZoom] = useState(1);
   const [layers, setLayers] = useState<Record<LayerKey, boolean>>({
     boundary: true,
@@ -93,13 +92,10 @@ export function AtlasWorkflowSection() {
           </h2>
         </header>
 
-        {/* Wide left-to-right interactive workflow */}
-        <div className="aw-flow" onMouseLeave={() => setActiveStage(null)}>
+        {/* Wide left-to-right workflow */}
+        <div className="aw-flow">
           {/* Stage 1: Inputs */}
-          <div
-            className={`aw-stage aw-sources ${activeStage === 0 ? 'is-focused' : ''}`}
-            onMouseEnter={() => setActiveStage(0)}
-          >
+          <div className="aw-stage aw-sources">
             {SOURCES.map((src) => {
               const Icon = src.icon;
               return (
@@ -129,27 +125,24 @@ export function AtlasWorkflowSection() {
           </div>
 
           {/* Stage 2: Spatial Analysis Hub */}
-          <div
-            className={`aw-stage aw-hub ${activeStage === 1 ? 'is-focused' : ''}`}
-            onMouseEnter={() => setActiveStage(1)}
-          >
+          <div className="aw-stage aw-hub">
             <div className="aw-hub-icon" aria-hidden="true">
               <svg viewBox="0 0 64 56" fill="none">
                 <path
                   d="M32 36L8 24L32 12L56 24L32 36Z"
-                  fill="rgba(255, 255, 255, 0.08)"
-                  stroke="rgba(255, 255, 255, 0.28)"
-                  strokeWidth="1.4"
+                  fill="rgba(255, 255, 255, 0.22)"
+                  stroke="rgba(255, 255, 255, 0.55)"
+                  strokeWidth="1.5"
                   transform="translate(0 12)"
                 />
                 <path
                   d="M32 36L8 24L32 12L56 24L32 36Z"
-                  fill="rgba(79, 203, 107, 0.22)"
-                  stroke="rgba(79, 203, 107, 0.52)"
-                  strokeWidth="1.4"
+                  fill="rgba(255, 255, 255, 0.44)"
+                  stroke="rgba(255, 255, 255, 0.78)"
+                  strokeWidth="1.5"
                   transform="translate(0 6)"
                 />
-                <path d="M32 28L8 16L32 4L56 16L32 28Z" fill="rgba(255, 255, 255, 0.9)" />
+                <path d="M32 28L8 16L32 4L56 16L32 28Z" fill="#ffffff" />
               </svg>
             </div>
             <p className="aw-hub-title">TierraTrace Atlas</p>
@@ -166,10 +159,7 @@ export function AtlasWorkflowSection() {
           </div>
 
           {/* Stage 3: Plot-level findings */}
-          <div
-            className={`aw-stage aw-findings ${activeStage === 2 ? 'is-focused' : ''}`}
-            onMouseEnter={() => setActiveStage(2)}
-          >
+          <div className="aw-stage aw-findings">
             {FINDINGS.map((item) => {
               const Icon = item.icon;
               const isLayerOn = layers[item.layer];
@@ -201,10 +191,7 @@ export function AtlasWorkflowSection() {
           </div>
 
           {/* Stage 4: Realistic geospatial map */}
-          <div
-            className={`aw-stage aw-map-card ${activeStage === 3 ? 'is-focused' : ''}`}
-            onMouseEnter={() => setActiveStage(3)}
-          >
+          <div className="aw-stage aw-map-card">
             <div className="aw-map-viewport">
               <div className="aw-map-canvas" style={{ transform: `scale(${zoom})` }}>
                 <img
@@ -328,13 +315,8 @@ export function AtlasWorkflowSection() {
 
         {/* Bottom 4 connected steps */}
         <ol className="aw-steps" aria-label="TierraTrace Atlas workflow steps">
-          {STEPS.map((step, i) => (
-            <li
-              key={step.id}
-              className={`aw-step ${activeStage === i ? 'is-active' : ''}`}
-              onMouseEnter={() => setActiveStage(i)}
-              onMouseLeave={() => setActiveStage(null)}
-            >
+          {STEPS.map((step) => (
+            <li key={step.id} className="aw-step">
               <span className="aw-step-node" aria-hidden="true">
                 <span className="aw-step-dot" />
               </span>
@@ -342,13 +324,6 @@ export function AtlasWorkflowSection() {
             </li>
           ))}
         </ol>
-
-        {/* Bottom illustrative caption */}
-        <p className="aw-caption">
-          <span className="aw-caption-rule" aria-hidden="true" />
-          <span>Illustrative Atlas workflow</span>
-          <span className="aw-caption-rule" aria-hidden="true" />
-        </p>
       </div>
     </section>
   );
