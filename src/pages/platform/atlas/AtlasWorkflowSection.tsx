@@ -89,12 +89,8 @@ export function AtlasWorkflowSection() {
       <div className="aw-inner">
         <header className="aw-head">
           <h2 id="aw-title" className="aw-title">
-            How TierraTrace Atlas turns space data into ground-level decisions
+            How TierraTrace Atlas™ works
           </h2>
-          <p className="aw-lead">
-            Atlas combines satellite imagery, LiDAR and geospatial data to help teams understand land-use change, verify
-            plot boundaries and assess environmental risk.
-          </p>
         </header>
 
         {/* Wide left-to-right interactive workflow */}
@@ -141,19 +137,19 @@ export function AtlasWorkflowSection() {
               <svg viewBox="0 0 64 56" fill="none">
                 <path
                   d="M32 36L8 24L32 12L56 24L32 36Z"
-                  fill="rgba(198, 248, 66, 0.16)"
-                  stroke="rgba(198, 248, 66, 0.45)"
+                  fill="rgba(255, 255, 255, 0.08)"
+                  stroke="rgba(255, 255, 255, 0.28)"
                   strokeWidth="1.4"
                   transform="translate(0 12)"
                 />
                 <path
                   d="M32 36L8 24L32 12L56 24L32 36Z"
-                  fill="rgba(198, 248, 66, 0.34)"
-                  stroke="rgba(198, 248, 66, 0.72)"
+                  fill="rgba(79, 203, 107, 0.22)"
+                  stroke="rgba(79, 203, 107, 0.52)"
                   strokeWidth="1.4"
                   transform="translate(0 6)"
                 />
-                <path d="M32 28L8 16L32 4L56 16L32 28Z" fill="#c6f842" />
+                <path d="M32 28L8 16L32 4L56 16L32 28Z" fill="rgba(255, 255, 255, 0.9)" />
               </svg>
             </div>
             <p className="aw-hub-title">TierraTrace Atlas</p>
@@ -248,11 +244,11 @@ export function AtlasWorkflowSection() {
                       className="aw-plot-poly"
                       points="318,162 414,142 448,224 358,266 306,222"
                     />
-                    <circle cx="318" cy="162" r="3" fill="#c6f842" />
-                    <circle cx="414" cy="142" r="3" fill="#c6f842" />
-                    <circle cx="448" cy="224" r="3" fill="#c6f842" />
-                    <circle cx="358" cy="266" r="3" fill="#c6f842" />
-                    <circle cx="306" cy="222" r="3" fill="#c6f842" />
+                    <circle cx="318" cy="162" r="2.8" fill="#ffffff" />
+                    <circle cx="414" cy="142" r="2.8" fill="#ffffff" />
+                    <circle cx="448" cy="224" r="2.8" fill="#ffffff" />
+                    <circle cx="358" cy="266" r="2.8" fill="#ffffff" />
+                    <circle cx="306" cy="222" r="2.8" fill="#ffffff" />
                   </g>
                 </svg>
               </div>

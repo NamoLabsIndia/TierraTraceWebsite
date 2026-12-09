@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import atlasHeroBg from '../../../assets/atlas/atlas-hero.avif';
 import atlasBeforeImg from '../../../assets/atlas/atlas-before.webp';
 import atlasAfterImg from '../../../assets/atlas/atlas-after.webp';
+import { SmartLink } from '../../../components/ui';
 import { AtlasWorkflowSection } from './AtlasWorkflowSection';
 import './atlas.css';
 
@@ -70,6 +71,11 @@ function AtlasHero() {
           </p>
 
           <div className="at-actions">
+            <SmartLink target="/contact?s=pilot" className="at-btn-primary">
+              Request a demo
+              <ArrowRight className="at-btn-arrow h-[18px] w-[18px]" aria-hidden="true" />
+            </SmartLink>
+
             <a href="#atlas-changes" className="at-link-explore">
               Explore Atlas
             </a>

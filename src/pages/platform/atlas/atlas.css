@@ -24,7 +24,7 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: clamp(720px, 88svh, 920px);
+  min-height: clamp(540px, 52.8vw, 820px);
   overflow: hidden;
   background: var(--at-forest);
 }
@@ -96,7 +96,7 @@
   width: 100%;
   max-width: var(--at-max);
   margin-inline: auto;
-  padding: calc(env(safe-area-inset-top, 0px) + clamp(112px, 14vh, 148px)) var(--at-px) clamp(76px, 10vh, 120px);
+  padding: calc(env(safe-area-inset-top, 0px) + clamp(104px, 11vw, 158px)) var(--at-px) clamp(52px, 5.5vw, 84px);
 }
 
 .at-hero-copy {
@@ -107,8 +107,8 @@
   margin: 0;
   font-family: 'Anton', ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
-  font-size: clamp(2.15rem, 5.4vw, 5.25rem);
-  line-height: 0.98;
+  font-size: clamp(2.15rem, 5.65vw, 5.35rem);
+  line-height: 0.96;
   letter-spacing: 0.006em;
   text-transform: uppercase;
   color: #fff;
@@ -121,12 +121,12 @@
 }
 
 .at-lead {
-  margin: clamp(20px, 2.6vh, 28px) 0 0;
+  margin: clamp(16px, 1.8vw, 26px) 0 0;
   max-width: 520px;
   color: rgba(255, 255, 255, 0.92);
-  font-size: clamp(16px, 1.3vw, 19px);
+  font-size: clamp(14.5px, 1.3vw, 18.5px);
   font-weight: 400;
-  line-height: 1.52;
+  line-height: 1.5;
 }
 
 .at-lead > span {
@@ -137,8 +137,41 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px 30px;
-  margin-top: clamp(24px, 3.2vh, 36px);
+  gap: 18px 28px;
+  margin-top: clamp(22px, 2.5vw, 36px);
+}
+
+.at-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: clamp(46px, 3.8vw, 54px);
+  padding: 0 clamp(22px, 2vw, 28px);
+  border-radius: 999px;
+  background: var(--at-lime);
+  color: var(--at-ink);
+  font-size: clamp(14.5px, 1.12vw, 16px);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    transform 160ms var(--ease-out-strong, ease);
+}
+
+.at-btn-primary:hover {
+  background: var(--at-lime-hover);
+}
+
+.at-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.at-btn-arrow {
+  transition: transform 220ms var(--ease-out-strong, ease);
+}
+
+.at-btn-primary:hover .at-btn-arrow {
+  transform: translateX(3px);
 }
 
 .at-link-explore {
@@ -147,7 +180,7 @@
   padding-bottom: 5px;
   border-bottom: 1.5px solid var(--at-lime);
   color: #fff;
-  font-size: 16px;
+  font-size: clamp(14.5px, 1.12vw, 16px);
   font-weight: 600;
   text-decoration: none;
   transition:
