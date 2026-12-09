@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import atlasHeroBg from '../../../assets/atlas/atlas-hero.avif';
 import atlasBeforeImg from '../../../assets/atlas/atlas-before.webp';
 import atlasAfterImg from '../../../assets/atlas/atlas-after.webp';
-import { SmartLink } from '../../../components/ui';
 import './atlas.css';
 
 const HERO_WIDTH = 1920;
@@ -56,11 +55,6 @@ function AtlasHero() {
 
       <div className="at-hero-inner">
         <div className="at-hero-copy">
-          <p className="at-eyebrow">
-            <span className="at-eyebrow-bar" aria-hidden="true" />
-            GEOSPATIAL INTELLIGENCE BY NAMO LABS
-          </p>
-
           <h1 id="at-hero-title" className="at-headline">
             <span>TURN GEOSPATIAL</span>
             <span>DATA INTO SUPPLY-</span>
@@ -74,11 +68,6 @@ function AtlasHero() {
           </p>
 
           <div className="at-actions">
-            <SmartLink target="/contact?s=pilot" className="at-btn-primary">
-              Request a demo
-              <ArrowRight className="at-btn-arrow h-[18px] w-[18px]" aria-hidden="true" />
-            </SmartLink>
-
             <a href="#atlas-changes" className="at-link-explore">
               Explore Atlas
             </a>
