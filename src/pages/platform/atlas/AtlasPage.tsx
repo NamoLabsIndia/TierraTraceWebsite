@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import atlasHeroBg from '../../../assets/atlas/atlas-hero.avif';
 import atlasBeforeImg from '../../../assets/atlas/atlas-before.webp';
 import atlasAfterImg from '../../../assets/atlas/atlas-after.webp';
+import { AtlasWorkflowSection } from './AtlasWorkflowSection';
 import './atlas.css';
 
 const HERO_WIDTH = 1920;
@@ -17,6 +18,7 @@ export default function AtlasPage() {
     <div className="at-page">
       <AtlasHero />
       <AtlasDifferentiator />
+      <AtlasWorkflowSection />
     </div>
   );
 }
